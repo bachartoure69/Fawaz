@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fawaz Bank - Connexion à votre espace client">
+    <title>Fawaz Bank - Connexion & Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Particules / Background dynamic -->
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page active">
+            <div class="glass-card login-card">
+                <div class="logo-container">
+                    <img id="logo-img" src="logo.png" alt="Fawaz Bank Logo" class="logo">
+                    <h1>Fawaz Bank</h1>
+                </div>
+                <p class="subtitle">Bienvenue. Connectez-vous à votre espace.</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" required placeholder=" " aria-label="Adresse Email">
+                        <label for="email">Adresse Email</label>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" required placeholder=" " aria-label="Mot de passe">
+                        <label for="password">Mot de passe</label>
+                    </div>
+                    <p id="error-message" class="error-message"></p>
+                    <button type="submit" class="btn-primary">
+                        <span>Se connecter</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page hidden">
+            <nav class="glass-nav">
+                <div class="nav-brand">
+                    <img id="nav-logo-img" src="logo.png" alt="Fawaz Bank Logo" class="nav-logo">
+                    <span>Fawaz Bank</span>
+                </div>
+                <div class="nav-profile">
+                    <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                    <span class="user-name">L. Leblanc</span>
+                    <button id="logout-btn" class="btn-icon" aria-label="Se déconnecter"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <div class="balance-card glass-card">
+                    <p class="balance-label">Solde Total Disponible</p>
+                    <h2 class="balance-amount"><span id="balance-value">50 000,00</span> <span class="currency">€</span></h2>
+                    <div class="card-actions-row">
+                        <div class="card-details">
+                            <div class="card-chip"><i class="fas fa-microchip"></i></div>
+                            <div class="card-number">**** **** **** 9823</div>
+                        </div>
+                        <button id="open-transfer-btn" class="btn-action">
+                            <i class="fas fa-exchange-alt"></i> Virement
+                        </button>
+                    </div>
+                </div>
+
+                <div class="transactions-section glass-card">
+                    <div class="section-header">
+                        <h3>Transactions Récentes</h3>
+                        <button class="btn-text">Voir tout</button>
+                    </div>
+                    <div class="transaction-list" id="transaction-list">
+                        <!-- Transactions injected by JS -->
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- Transfer Modal -->
+        <div id="transfer-modal" class="modal hidden">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Effectuer un Virement</h3>
+                    <button id="close-modal-btn" class="btn-icon" aria-label="Fermer"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="transfer-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="transfer-recipient" required placeholder=" " aria-label="Bénéficiaire">
+                        <label for="transfer-recipient">Bénéficiaire</label>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-euro-sign"></i>
+                        <input type="number" id="transfer-amount" required min="0.01" step="0.01" placeholder=" " aria-label="Montant">
+                        <label for="transfer-amount">Montant (€)</label>
+                    </div>
+                    <p id="transfer-error" class="error-message"></p>
+                    <button type="submit" class="btn-primary">
+                        <span>Confirmer l'envoi</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
